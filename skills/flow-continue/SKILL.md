@@ -39,7 +39,7 @@ Historical multi-conversation coordination state remains read-only compatibility
 - a direct-flow anchor with `adr_resolution=ready`: carry its exact `adr_refs` value, including `none`, through candidate/review routing and require its `ADR_REFS` revalidation by `$topic-spec` sync mode; any membership or blob drift returns to Step 2;
 - normal/fast-track at Step 4 after a complete visual comparison: the shared workflow PR publication procedure (carry any explicit PR stop condition);
 - before resuming direct PR publication, refresh current repository/PR facts and silently re-run pre-merge route resolution. An absent route resolves to `no-managed-route`; it is not an owner question and does not block `Step 5C Ready` or PR publication. Only explicit target-owned label groups may be reconciled;
-- normal/fast-track with a displayed `视觉比较=需确认` result: wait for the owner's clear natural-language screenshot confirmation; do not enter PR publication for convergence;
+- normal/fast-track with `视觉比较=需确认` and the comparison's absolute image paths carried in the reply: wait for the owner's clear natural-language screenshot confirmation; do not enter PR publication for convergence;
 - normal/fast-track after a render-surface/input change: return to the local Step 3/4 comparison loop; a no-local-source UI may use only the publication procedure with `mode=draft-bootstrap` to recreate its feedback state;
 - local-merge at Step 4/5L: `$local-merge-flow` unless the owner explicitly switches to a PR path;
 - open PR: refresh live facts and apply PR diagnosis §3; route necessary integration to the authorized writable path, ordinary convergence to publication, and final merge checks to the merge procedure;

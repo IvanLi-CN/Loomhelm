@@ -61,5 +61,5 @@ Screenshot-only commits follow these rules:
 
 - Local-review-only captures need no dedicated screenshot commit and no push.
 - When PR later reuses images already committed during local review, do not require a new screenshot-only commit or history rewrite; pass the selected paths to the task-scoped PR gate.
-- A dedicated commit is only for images added or replaced specifically for PR evidence after PR flow started: `chore(pr-screenshots): add visual evidence` or `chore(pr-screenshots): refresh visual evidence`, pushed separately from implementation commits and only after the same asset set was shown in chat with explicit submit approval.
+- A dedicated commit is only for images added or replaced specifically for PR evidence after PR flow started: `chore(pr-screenshots): add visual evidence` or `chore(pr-screenshots): refresh visual evidence`, pushed separately from implementation commits and only after the reply carried the absolute snapshot paths of the same asset set with explicit submit approval.
 - When the owner asks to replace screenshots, prefer replacing an existing dedicated screenshot phase commit only when one exists; otherwise update the task evidence declaration without rewriting history. Confirm rewrite safety before any force-push, and fall back to a new dedicated commit when it cannot be confirmed.
