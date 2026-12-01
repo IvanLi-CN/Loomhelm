@@ -110,7 +110,7 @@ Always report:
 - `视觉证据目标源=ui_demo|storybook_docs|storybook_canvas|mock_ui|firmware_preview|target_app_window|未确定`
 - `视觉证据=存在/不存在/不适用/未检查`
 - `空白裁剪=已裁剪/无需裁剪/不适用/未检查`
-- `聊天回图=已展示/未展示/不适用/未检查`
+- `聊天图片路径=已提供/未提供/不适用/未检查`
 - `证据落盘=已落盘/未落盘/不适用/未检查`
 - `视觉比较=一致/需确认/不适用/未检查`
 - `视觉证据原因=<one line when skipped/blocked>`
@@ -119,8 +119,9 @@ Status semantics:
 
 - Use `视觉证据=不存在` when a required or owner-locked source is unavailable, unstable, or blocked.
 - With `margin_policy=require_margin`, a failed source-managed preflight yields `视觉证据=不存在` and `空白裁剪=不适用`; state the selectors, measured margins, and concrete failure. No helper fallback is allowed.
+- `聊天图片路径=已提供` requires every final image's absolute `snapshot_path` to appear in the reply; a repo-relative path, bare filename, or URL does not satisfy it, and an embedded image never replaces the path.
 - Never claim a locked `ui_demo`/`web demo` request was satisfied by Storybook.
 - Keep the owner-facing field name `空白裁剪`. For valid component evidence use `无需裁剪` when the declared surface is captured unchanged and `已裁剪` only for DOM-geometry tightening inside that surface; use `不适用` on a component preflight blocker. Page trim-only keeps its existing `已裁剪/无需裁剪` meanings.
-- Do not request confirmation for `视觉比较=一致`. For `视觉比较=需确认`, show the complete applicable image set before accepting a clear owner reply; never make the owner inspect source control identifiers or image digests.
+- Do not request confirmation for `视觉比较=一致`. For `视觉比较=需确认`, carry the absolute snapshot paths of the complete applicable image set in the reply before accepting a clear owner reply; never make the owner inspect source control identifiers or image digests.
 
-When evidence exists, include the same final image set shown to the owner. Chat local images must use the snapshot paths returned by `snapshot_local_image.ts`, never raw repo assets, working preview files, or PR code-hosting URLs.
+When evidence exists, report the absolute path of every image in the same final image set in the reply; embedding the images is optional and never replaces the paths. Use only the `snapshot_path` values returned by `snapshot_local_image.ts`, never raw repo assets, working preview files, or PR code-hosting URLs.

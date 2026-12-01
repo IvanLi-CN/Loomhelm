@@ -31,19 +31,19 @@ When a meaningful change needs confirmation and readable baselines exist, make o
 
 The helper links the snapshots without copying them, generates diff assets, and stores `report.html`, `reg.json`, and a dependency manifest with input hashes under the repo/date hierarchy in `$CODEX_HOME/user-inline-assets/`. The asset volume must support APFS copy-on-write cloning; the helper fails closed otherwise. Outputs are cloned for publication while source images stay symlinks.
 
-Link `report.html` in chat as a normal file link, not an iframe. Its symlinks stay valid only while the referenced snapshots remain. Before deleting old snapshots, run `skills/bin/create_reg_cli_report.ts audit <report-directory>` for reports you intend to keep and retain their dependencies, or clean the reports together with them. `current-only` images cannot enter a two-sided comparison and must still be shown directly. Keep the same-path RGBA/heatmap comparison as the source of visual facts; the report is for inspection, not for changing the confirmation decision.
+Link `report.html` in chat as a normal file link, not an iframe. Its symlinks stay valid only while the referenced snapshots remain. Before deleting old snapshots, run `skills/bin/create_reg_cli_report.ts audit <report-directory>` for reports you intend to keep and retain their dependencies, or clean the reports together with them. `current-only` images cannot enter a two-sided comparison and must still contribute their absolute snapshot paths to the reply. Keep the same-path RGBA/heatmap comparison as the source of visual facts; the report is for inspection, not for changing the confirmation decision.
 
 ## Immutable chat return
 
-Before any owner-facing local image is shown in chat, create an immutable snapshot:
+Before handing any owner-facing local image to the owner, create an immutable snapshot:
 
 ```sh
 bun --no-install "${LOOMHELM_TOOLKIT_ROOT:?set packaged toolkit root}/skills/bin/snapshot_local_image.ts" --source <image-path> --cwd <working-dir>
 ```
 
-Use only the returned `snapshot_path` in chat Markdown. Always show the same final image asset set in chat before declaring visual verification complete.
+Report the returned absolute `snapshot_path` for every image instead of embedding it. Carry the absolute path of each final image asset in the same reply before declaring visual verification complete; the owner opens those paths directly, and an embedded image never replaces a path.
 
-Canonical repo paths and chat-return paths are separate concerns: repo/spec/plan files keep their stable project paths, chat Markdown points at the immutable snapshot under `$CODEX_HOME/user-inline-assets/`. A remote image URL is allowed in chat only as an ordinary hyperlink, never as a rendered image source.
+Canonical repo paths and chat-return paths are separate concerns: repo/spec/plan files keep their stable project paths, while the reply carries the immutable snapshot path under `$CODEX_HOME/user-inline-assets/`. A remote image URL is allowed in the reply only as an ordinary hyperlink, never as an image source.
 
 ## Asset placement
 

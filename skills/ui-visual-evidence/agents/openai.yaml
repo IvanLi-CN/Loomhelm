@@ -1,4 +1,4 @@
 interface:
   display_name: "UI visual evidence"
   short_description: "Return stable rendered UI images before handoff"
-  default_prompt: "Use $ui-visual-evidence to clear the visual-evidence gate for UI and non-UI work: decide whether the change is UI-affecting, honor any owner source lock, choose the stable render source, compare against the bound baseline, and report the status fields with immutable chat snapshots."
+  default_prompt: "Use $ui-visual-evidence to clear the visual-evidence gate for UI and non-UI work: decide whether the change is UI-affecting, honor any owner source lock, choose the stable render source, compare against the bound baseline, and report the status fields with absolute immutable chat snapshot paths instead of inline images."
